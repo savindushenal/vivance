@@ -37,6 +37,11 @@ export function Footer({ content }: { content: SiteContent }) {
               </SmoothHashLink>
             </li>
             <li>
+              <SmoothHashLink href="/#reviews" className="hover:text-white">
+                Reviews
+              </SmoothHashLink>
+            </li>
+            <li>
               <Link href="/booking" className="hover:text-white">
                 Book us
               </Link>

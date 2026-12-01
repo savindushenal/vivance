@@ -11,6 +11,7 @@ const NAV = [
   { href: "/#gallery", label: "Gallery" },
   { href: "/#about", label: "Our choir" },
   { href: "/#occasions", label: "Occasions" },
+  { href: "/#reviews", label: "Reviews" },
   { href: "/#contact", label: "Contact" },
 ];
 

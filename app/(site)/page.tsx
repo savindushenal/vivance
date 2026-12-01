@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { ContactCta } from "@/components/site/ContactCta";
 import { GalleryCarousel } from "@/components/site/GalleryCarousel";
 import { SocialsSection } from "@/components/site/SocialsSection";
+import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { getSiteContent } from "@/lib/content";
 import { SITE_IMAGES } from "@/lib/site-images";
@@ -165,6 +166,8 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      <TestimonialsSection />
 
       <ContactCta
         contactAddress={content.contactAddress}
