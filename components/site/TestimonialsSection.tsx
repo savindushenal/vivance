@@ -4,13 +4,17 @@ import {
   TESTIMONIALS_SUMMARY,
 } from "@/lib/testimonials";
 
+/** Repeat so the marquee fills wide screens; CSS loops the first half. */
+const COPIES = 2;
+const TAPE = Array.from({ length: COPIES }, () => TESTIMONIALS).flat();
+
 export function TestimonialsSection() {
   return (
     <section
       id="reviews"
-      className="scroll-mt-24 bg-[var(--color-pearl)] px-4 py-20 sm:px-6 sm:py-28"
+      className="scroll-mt-24 overflow-hidden bg-[var(--color-pearl)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="section-label">Reviews</p>
@@ -32,15 +36,17 @@ export function TestimonialsSection() {
             </p>
           </div>
         </div>
+      </div>
 
-        <ul className="mt-14 grid gap-10 md:grid-cols-2 lg:gap-x-12 lg:gap-y-14">
-          {TESTIMONIALS.map((item) => (
-            <li key={item.name} className="border-t border-[var(--color-navy)]/12 pt-6">
-              <blockquote className="text-base leading-relaxed text-[var(--color-ink)]/75 sm:text-[1.05rem]">
+      <div className="reviews-tape mt-14" aria-label="Customer reviews">
+        <div className="reviews-tape-track">
+          {TAPE.map((item, i) => (
+            <figure key={`${item.name}-${i}`} className="reviews-tape-card">
+              <blockquote className="text-[0.95rem] leading-relaxed text-[var(--color-ink)]/75 sm:text-base">
                 “{item.quote}”
               </blockquote>
-              <footer className="mt-5">
-                <p className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--color-navy)]">
+              <figcaption className="mt-5">
+                <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--color-navy)]">
                   {item.name}
                 </p>
                 {(item.occasion || item.dateLabel) && (
@@ -48,21 +54,21 @@ export function TestimonialsSection() {
                     {[item.occasion, item.dateLabel].filter(Boolean).join(" · ")}
                   </p>
                 )}
-              </footer>
-            </li>
+              </figcaption>
+            </figure>
           ))}
-        </ul>
-
-        <div className="mt-14">
-          <a
-            href={FACEBOOK_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline"
-          >
-            Read all on Facebook
-          </a>
         </div>
+      </div>
+
+      <div className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
+        <a
+          href={FACEBOOK_REVIEWS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-outline"
+        >
+          Read all on Facebook
+        </a>
       </div>
     </section>
   );
